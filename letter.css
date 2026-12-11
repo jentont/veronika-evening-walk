@@ -35,3 +35,15 @@ body{background:#101e2c;color:#f6ecda}#cover{background:radial-gradient(ellipse 
 }
 @media(prefers-reduced-motion:reduce){.clocklight,.lamplight,.reflections{opacity:.45}.flock{opacity:.7}}
 .when{margin-top:24px;display:grid;gap:8px;justify-items:start}.when label{font:500 24px var(--serif)}.when input{position:static;opacity:1;color-scheme:dark;color:var(--ivory);background:#192e40;border:1px solid #607286;border-radius:10px;padding:10px 14px;font:inherit;max-width:100%}.when small{color:#c9d1d8}.places label span{height:100%}
+.places{grid-template-columns:repeat(4,minmax(0,1fr))}
+.places .postcard{display:flex;position:relative;overflow:hidden;align-items:stretch;flex-direction:column;padding:5px 5px 12px;gap:0;border-radius:6px;transition:background .2s,transform .2s}
+.postcard img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:2px}
+.postcard strong,.postcard small{padding:0 5px}
+.postcard strong{font:500 clamp(18px,2.3vw,24px)/1.12 var(--script);margin-top:9px}
+.postcard small{margin-top:4px;font:12px/1.25 Manrope,system-ui;color:#d2d9da}
+.places input:checked+.postcard:after{content:"✓";position:absolute;right:9px;top:9px;background:#ffe2a9;color:#223448;border-radius:50%;width:23px;height:23px;text-align:center;font:700 17px/23px system-ui}
+@media(hover:hover){.places label:hover .postcard{transform:translateY(-3px)}}
+@media(max-width:720px){.places{grid-template-columns:repeat(2,minmax(0,1fr))}.postcard strong{font-size:23px}.reply a,.when input{min-height:46px;box-sizing:border-box}.reply a{width:100%;text-align:center}.when input{width:100%;font-size:16px}main{padding-bottom:calc(30px + env(safe-area-inset-bottom))}}
+#cover{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+main,.letter{max-width:calc(100% - max(20px,env(safe-area-inset-left)) - max(20px,env(safe-area-inset-right)))}
+@media(orientation:landscape) and (max-height:490px){#cover .opening{padding:16px}.opening h1{font-size:38px;margin-bottom:16px}.opening .packet{width:200px}.opening .action{margin-top:14px}.opening .ornament{display:none}}

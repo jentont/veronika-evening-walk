@@ -1,8 +1,8 @@
 <!doctype html>
-<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#242644"><title>Вероника, пойдём гулять?</title>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#242644"><title>Вероника, пойдём гулять?</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#faf4ea;color:#302b42;font:16px/1.5 system-ui,sans-serif}header{position:relative;isolation:isolate;background:#272840;color:#fff0d6;overflow:hidden;height:clamp(430px,58vh,650px)}canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1}.letter,main{width:min(90%,980px);margin:auto}.letter{padding-top:clamp(36px,6vh,90px)}.to{font:italic 21px Georgia,serif;color:#ffdab7}h1,h2{font-family:Georgia,serif;font-weight:400}h1{font-size:clamp(52px,8vw,105px);line-height:.99;margin:18px 0;letter-spacing:-.055em}h1 span{display:block}main{padding:32px 0 42px}h2{font-size:clamp(28px,4vw,42px);margin:0 0 18px;letter-spacing:-.04em}.places{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}label{cursor:pointer;position:relative}label input{position:absolute;opacity:0}label span{display:flex;border:1px solid #c8bdaf;border-radius:14px;padding:14px;align-items:center;gap:10px;transition:.22s;background:#fffaf2}label b{font-size:20px;font-weight:400;color:#7d4b51}input:checked+span{background:#eadac9;border-color:#7d4b51;box-shadow:inset 0 0 0 1px #7d4b51}input:focus-visible+span,:focus-visible{outline:3px solid #945536;outline-offset:3px}.reply{margin-top:24px;display:flex;align-items:center;gap:20px;flex-wrap:wrap}.reply a{background:#39334d;color:white;padding:13px 23px;border-radius:30px;text-decoration:none;font-weight:600}.reply small{color:#685e63}#own{width:100%;margin-top:14px;padding:12px;border:1px solid #988989;border-radius:8px;font:inherit}a:hover{background:#513e5d}@media(max-width:720px){.places{grid-template-columns:1fr 1fr}.reply{gap:8px;align-items:start;flex-direction:column}main{padding-top:24px}}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
-</style><link rel="stylesheet" href="letter.css?v=places"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;1,500&family=Caveat:wght@500;700&family=Manrope:wght@400;600&display=swap"></head><body class="sealed"><section id="cover" aria-label="Письмо для Вероники">
+</style><link rel="stylesheet" href="letter.css?v=cards"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;1,500&family=Caveat:wght@500;700&family=Manrope:wght@400;600&display=swap"></head><body class="sealed"><section id="cover" aria-label="Письмо для Вероники">
 <div class="mat"><div class="orbit"></div></div>
 <div class="opening"><div class="ornament" aria-hidden="true">✧</div><p class="dedication">Открытка из Симферополя</p><h1>Привет, Вероника!</h1>
 <button id="open" aria-label="Открыть письмо для Вероники"><span class="packet"><i class="sheet"></i><i class="fold"></i><i class="lid"></i><i class="stamp" aria-hidden="true"></i><i class="wax">В</i><span class="address">Веронике</span></span><span class="action">Открыть письмо <span aria-hidden="true">↗</span></span></button></div>
@@ -19,17 +19,23 @@
 </svg></div><div class="letter"><div class="to">Вероника,</div><h1 id="greeting" tabindex="-1">Пойдём<span>гулять?</span></h1><p>Как насчёт прогуляться по Симферополю? Выбирай, куда свернём.</p></div></header><main inert><article class="note"><p>Вероника, привет.</p><p>Давай как-нибудь выберемся в город, возьмём кофе и поболтаем, у кого что нового. Если знаешь классное место, показывай!</p><p class="sign">Ваня</p></article><h2>Куда тебе хочется?</h2><div class="places" role="radiogroup" aria-label="Место прогулки"></div><input hidden id="own" maxlength="220" aria-label="Твоё место" placeholder="Куда пойдём?"><div class="when"><label for="day">Когда тебе удобно?</label><input id="day" type="date"><small>Можно договориться в переписке.</small></div><div class="reply"><a id="send">Ответить в Telegram ↗</a><small>Откроется чат с @nudick с твоим ответом.</small></div></main>
 <script>
 const choices = [
-  ['◇','Центр Симферополя','Давай погуляем в центре Симферополя'],
-  ['⌁','ГРЭС','Давай погуляем на ГРЭСе'],
-  ['⌂','Гвардейское','Давай погуляем в Гвардейском'],
-  ['✎','Своё место','']
+  ['centre','Центр Симферополя','Давай погуляем в центре Симферополя'],
+  ['gres','ГРЭС','Давай погуляем на ГРЭСе'],
+  ['gvardeyskoe','Гвардейское','Давай погуляем в Гвардейском Симферопольского района'],
+  ['map','Своё место','']
 ];
 const day = document.querySelector('#day');
 const today = new Date();
 day.min = [today.getFullYear(), String(today.getMonth()+1).padStart(2,'0'), String(today.getDate()).padStart(2,'0')].join('-');
 day.addEventListener('input', update);
 const group=document.querySelector('.places'), own=document.querySelector('#own'), send=document.querySelector('#send');
-choices.forEach(([icon,name],i)=>{let label=document.createElement('label');label.innerHTML='<input type="radio" name="place" value="'+i+'" '+(i===0?'checked':'')+'><span><b aria-hidden="true">'+icon+'</b>'+name+'</span>';group.append(label)});
+choices.forEach(([picture, name], i) => {
+  const label = document.createElement('label');
+  const district = picture === 'gvardeyskoe' ? '<small>Симферопольский район</small>' : '';
+  label.innerHTML = `<input type="radio" name="place" value="${i}" ${i === 0 ? 'checked' : ''}>
+    <span class="postcard"><img loading="lazy" decoding="async" width="540" height="360" src="${picture}.webp" alt=""><strong>${name}</strong>${district}</span>`;
+  group.append(label);
+});
 function update(){const i=Number(group.querySelector(':checked').value);own.hidden=i!==3;const msg=i===3?'Давай сходим сюда — '+own.value.trim():choices[i][2];send.href='https://t.me/nudick?text='+encodeURIComponent('Привет! '+msg+(day.value ? '. Мне удобно '+new Intl.DateTimeFormat('ru-RU',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}).format(day.valueAsDate) : '')+'.')}
 group.onchange=()=>{update();if(!own.hidden)own.focus()};own.oninput=update;send.onclick=e=>{if(!day.reportValidity()){e.preventDefault();return}if(!own.hidden&&!own.value.trim()){e.preventDefault();own.focus();own.setCustomValidity('Напиши, куда хочешь пойти');own.reportValidity()}};own.addEventListener('input',()=>own.setCustomValidity(''));update();
 const motion = matchMedia('(prefers-reduced-motion: reduce)');
