@@ -63,3 +63,13 @@ main,.letter{max-width:calc(100% - max(20px,env(safe-area-inset-left)) - max(20p
  .planner>.step-back{margin-bottom:14px}
  .revealed main{animation-delay:0s}
 }
+.snapshot{position:relative;float:right;width:43%;margin:6px -12px 14px 24px;padding:6px 6px 16px;background:#f6ead4;box-shadow:1px 5px 12px #08141d66;transform:rotate(3deg)}
+.snapshot img{display:block;width:100%;height:auto}
+.snapshot:before{content:"";position:absolute;top:-7px;left:36%;width:30%;height:16px;background:#d7bc82cf;transform:rotate(-6deg);box-shadow:0 1px 2px #17253933}
+.note .sign{clear:both}
+@media(max-width:720px){
+ .snapshot{float:none;width:min(85%,275px);margin:18px auto 22px;padding-bottom:12px}
+ .snapshot img{aspect-ratio:1.9;object-fit:cover;object-position:50% 62%}
+ body[data-stage="note"] .snapshot{animation:pin-photo .55s ease-out both}
+}
+@keyframes pin-photo{from{opacity:0;transform:translateY(7px) rotate(0)}to{opacity:1;transform:translateY(0) rotate(3deg)}}
