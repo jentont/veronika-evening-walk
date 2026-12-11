@@ -9,4 +9,28 @@ body.sealed{overflow:hidden}
 header .letter{position:relative;transform:translateY(var(--scroll,0px))}header p{max-width:330px;text-shadow:0 1px 8px #352c43}header h1,h2{font-family:var(--serif)}.to{font:30px var(--script)}body{background:#f8f0e2}.reply a{background:var(--wine)}.revealed .letter,.revealed main{animation:rise .85s both}.revealed main{animation-delay:.12s}@keyframes rise{from{opacity:0;translate:0 15px}to{opacity:1;translate:0 0}}@keyframes gleam{to{opacity:.5;transform:scale(.86)}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.packet,.orbit,header .letter{transform:none!important}}
 :root{--serif:Lora,Georgia,serif;--script:Caveat,"Segoe Script",cursive}body{font-family:Manrope,system-ui,sans-serif}.note{max-width:680px;margin:0 auto 38px;padding:clamp(22px,5vw,42px);background:linear-gradient(125deg,#fffaf0,#f5e7cb);box-shadow:0 8px 28px #533b2812;transform:rotate(-.6deg);border-bottom:1px solid #d8c39e;color:#473733;font:500 clamp(23px,3vw,30px)/1.32 var(--script)}.note p{margin:0 0 12px}.note .sign{text-align:right;color:#853b47;margin-bottom:0}.opening h1{font-size:clamp(39px,7.4vw,90px)}#greeting:focus{outline:none}
-body{background:#101e2c;color:#f6ecda}#cover{background:radial-gradient(ellipse at 48% 39%,#29445a,#152638 68%,#101b28)}.street{position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#071625a8,transparent 70%),url(station.webp) right top/cover}.letter p{font-size:18px;color:#fff2d8}.note{background:#1b3040;color:#f6e5cb;border-color:#826d50}.note .sign,label b{color:#ffd398}label span{background:#192e40;border-color:#566676}input:checked+span{background:#30485a;border-color:#d2ae7f}.reply a{background:#e6bf88;color:#192939}.reply small{color:#c9d1d8}@media(max-width:650px){.street{background:linear-gradient(180deg,#071625ed,#07162599 48%,transparent 78%),url(station.webp) 97% bottom/auto 85% no-repeat,#132338}header .letter{padding-top:26px}.letter p{max-width:260px}}
+body{background:#101e2c;color:#f6ecda}#cover{background:radial-gradient(ellipse at 48% 39%,#29445a,#152638 68%,#101b28)}.letter p{font-size:18px;color:#fff2d8}.note{background:#1b3040;color:#f6e5cb;border-color:#826d50}.note .sign,label b{color:#ffd398}label span{background:#192e40;border-color:#566676}input:checked+span{background:#30485a;border-color:#d2ae7f}.reply a{background:#e6bf88;color:#192939}.reply small{color:#c9d1d8}@media(max-width:650px){header .letter{padding-top:26px}.letter p{max-width:260px}}
+/* The print and its light layers share the same coordinate system at every size. */
+.panorama,.panorama svg,.panorama:after{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.panorama{z-index:-1;overflow:hidden;background:#142943}
+.panorama:after{content:"";background:linear-gradient(90deg,#071627b8 0%,#07162756 39%,transparent 66%)}
+#cover .mat{background:linear-gradient(90deg,#0c1c2edb,#172b3dd6),url(station.webp) right top/cover}
+.stamp{position:absolute;bottom:9%;left:6%;width:16%;height:34%;transform:rotate(-6deg);background:#f5e6c9;mask:linear-gradient(#000 0 0) center/calc(100% - 5px) calc(100% - 5px) no-repeat,radial-gradient(circle,#000 62%,transparent 67%) 0 0/6px 6px}
+.stamp:before{content:"";position:absolute;inset:5px;background:url(station.webp) 95% center/auto 100%;border:1px solid #81745d}
+.note{background-image:repeating-linear-gradient(0deg,transparent 0 2px,#dfc99e04 2px 3px);border-left:3px double #ad9067}
+.revealed .clocklight{animation:clock-glow 6s ease-in-out infinite alternate}
+.revealed .lamplight{animation:clock-glow 4.5s ease-in-out infinite alternate-reverse}
+.revealed .reflections{animation:wet-stone 7s ease-in-out infinite alternate}
+.revealed .flock{animation:evening-flight 22s linear infinite}
+@keyframes clock-glow{from{opacity:.23}to{opacity:.84}}
+@keyframes wet-stone{from{opacity:.13;transform:translateX(-7px)}to{opacity:.68;transform:translateX(6px)}}
+@keyframes evening-flight{0%{opacity:0;transform:translate(-70px,16px)}12%,77%{opacity:.85}100%{opacity:0;transform:translate(145px,-22px)}}
+@media(max-width:650px){
+ header{height:clamp(520px,76svh,670px)}
+ header .letter{position:absolute;bottom:26px;left:5%;padding:0}
+ header h1{font-size:clamp(46px,10vw,62px);margin:4px 0 8px}
+ header h1 span{display:inline}header h1 span:before{content:" "}
+ header .letter p{max-width:310px;margin:0;font-size:16px}
+ .panorama:after{background:linear-gradient(0deg,#08192bf7 0%,#08192bcb 16%,transparent 48%)}
+}
+@media(prefers-reduced-motion:reduce){.clocklight,.lamplight,.reflections{opacity:.45}.flock{opacity:.7}}
