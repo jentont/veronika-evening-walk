@@ -16,7 +16,6 @@ openButton.addEventListener('click', () => {
     document.body.classList.replace('sealed', 'revealed');
     document.querySelectorAll('[inert]').forEach(section => section.inert = false);
     document.querySelector('#greeting').focus({preventScroll:true});
-    restart();
   }, motion.matches ? 0 : 1300);
 });
 addEventListener('scroll', () => {
