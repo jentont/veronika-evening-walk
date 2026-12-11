@@ -21,7 +21,7 @@
 const choices = [
   ['centre','Центр Симферополя','Давай погуляем в центре Симферополя'],
   ['gres-towers','ГРЭС','Давай погуляем на ГРЭСе'],
-  ['gvardeyskoe','Гвардейское','Давай погуляем в Гвардейском Симферопольского района'],
+  ['gvardeyskoe-park','Гвардейское','Давай погуляем в Гвардейском Симферопольского района'],
   ['map','Своё место','']
 ];
 const day = document.querySelector('#day');
@@ -31,7 +31,7 @@ day.addEventListener('input', update);
 const group=document.querySelector('.places'), own=document.querySelector('#own'), send=document.querySelector('#send');
 choices.forEach(([picture, name], i) => {
   const label = document.createElement('label');
-  const district = picture === 'gvardeyskoe' ? '<small>Симферопольский район</small>' : '';
+  const district = picture === 'gvardeyskoe-park' ? '<small>Симферопольский район</small>' : '';
   label.innerHTML = `<input type="radio" name="place" value="${i}" ${i === 0 ? 'checked' : ''}>
     <span class="postcard"><img loading="lazy" decoding="async" width="540" height="360" src="${picture}.webp" alt=""><strong>${name}</strong>${district}</span>`;
   group.append(label);
