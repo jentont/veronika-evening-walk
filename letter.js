@@ -21,3 +21,16 @@ openButton.addEventListener('click', () => {
 addEventListener('scroll', () => {
   if (!motion.matches) document.body.style.setProperty('--scroll', Math.min(scrollY * .18, 80) + 'px');
 }, {passive:true});
+
+document.body.dataset.stage = 'scene';
+document.querySelectorAll('[data-stage]').forEach(button => {
+  if (button.tagName !== 'BUTTON') return;
+  button.addEventListener('click', () => {
+    document.body.dataset.stage = button.dataset.stage;
+    window.scrollTo(0, 0);
+    const heading = document.querySelector({scene:'#greeting',note:'.note p',places:'.planner h2'}[button.dataset.stage]);
+    heading.tabIndex = -1;
+    heading.focus({preventScroll:true});
+  });
+});
+
