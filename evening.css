@@ -126,3 +126,90 @@ body {
   .action { margin-top: 24px; padding: 12px 20px; }
 }
 @media(prefers-reduced-motion:reduce) { .sparks { display:none; } }
+
+#walk {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  background: #08172a;
+  color: white;
+  animation: panorama-in .35s ease-out, panorama-out .32s 2.88s ease-in forwards;
+}
+#walk img, #walk canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+}
+#walk .caption {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 16vh 6vw max(7vh,env(safe-area-inset-bottom));
+  background: linear-gradient(transparent,#061124ca);
+  font: 800 clamp(32px,6vw,82px)/1.14 Manrope,sans-serif;
+  letter-spacing: -.055em;
+}
+#walk small {
+  display: block;
+  margin-top: 9px;
+  font: 400 16px Manrope,sans-serif;
+  letter-spacing: 0;
+}
+#walk button {
+  position: absolute;
+  top: max(22px,env(safe-area-inset-top));
+  right: max(20px,env(safe-area-inset-right));
+  border-radius: 40px;
+  background: #0a193675;
+  color: white;
+  border: 1px solid #ffffff59;
+  padding: 12px 20px;
+  backdrop-filter: blur(12px);
+  font: 600 14px Manrope,sans-serif;
+  cursor: pointer;
+}
+#walk::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 3px;
+  width: 100%;
+  background: #ffdaa4;
+  transform-origin: left;
+  animation: passage 3.2s linear;
+}
+@keyframes passage { from { transform: scaleX(0); } }
+@keyframes panorama-in { from { opacity: 0; } }
+@keyframes panorama-out { to { opacity: 0; } }
+.opening h1, #greeting, .planner h2 {
+  font-family: Manrope,system-ui,sans-serif;
+  font-weight: 800;
+  letter-spacing: -.06em;
+  line-height: 1.06;
+}
+.mat::after { display: none; }
+.mat::before { border: 0; }
+#cover .mat { background-image: linear-gradient(#07142769,#0311269c 40%,#03122429),url(square.webp); }
+.action, .reply a, .step-button {
+  background: #ffda9b;
+  box-shadow: 0 8px 32px #0614254a;
+}
+.action { gap: 32px; }
+.planner .postcard { border-radius: 16px; padding: 6px 6px 14px; }
+.planner .postcard img { border-radius: 11px; }
+.planner .postcard strong {
+  font: 600 clamp(15px,1.3vw,18px)/1.28 Manrope,sans-serif;
+  letter-spacing: -.035em;
+}
+@media(max-width:720px) {
+  #cover .mat {
+    background: linear-gradient(#0a172d,#102950 48%,#08183126 74%),url(square.webp) 83% bottom / auto 52% no-repeat,#102950;
+  }
+  .opening h1 { font-size: min(8.8vw,46px); }
+  #greeting { font-size: min(11.4vw,62px); }
+  .note { border-radius: 20px; }
+  .note::after { border-radius: 14px; }
+}
