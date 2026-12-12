@@ -1,5 +1,19 @@
 const cover = document.querySelector('#cover');
 const openButton = document.querySelector('#open');
+for (const surface of document.querySelectorAll('.mat, .panorama')) {
+  const sparks = document.createElement('div');
+  sparks.className = 'sparks';
+  for (let index = 0; index < 32; index++) {
+    const spark = document.createElement('i');
+    spark.style.left = `${Math.random() * 100}%`;
+    spark.style.top = `${10 + Math.random() * 90}%`;
+    spark.style.setProperty('--size', `${1 + Math.random() * 2}px`);
+    spark.style.setProperty('--duration', `${5 + Math.random() * 7}s`);
+    spark.style.animationDelay = `${-12 * Math.random()}s`;
+    sparks.append(spark);
+  }
+  surface.append(sparks);
+}
 cover.addEventListener('pointermove', event => {
   if (motion.matches) return;
   const x = event.clientX / innerWidth - .5;
